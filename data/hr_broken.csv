@@ -1,0 +1,7 @@
+person_id,first_name,last_name,department,job_title,cost_centre,manager_id,location,employment_type,start_date,end_date
+P2001,Ok,Row,Finance,Clerk,CC-400,P1900,Zug,EMPLOYEE,2024-01-01,
+P2002,Bad,Date,Finance,Clerk,CC-400,P1900,Zug,EMPLOYEE,not-a-date,
+P2003,Bad,Type,Finance,Clerk,CC-400,P1900,Zug,ROBOT,2024-01-01,
+P2001,Duplicate,Person,Finance,Clerk,CC-400,P1900,Zug,EMPLOYEE,2024-01-01,
+P2004,Too,Few,Finance
+P2005,Ends,Early,Finance,Clerk,CC-400,P1900,Zug,EMPLOYEE,2024-01-01,2023-01-01
