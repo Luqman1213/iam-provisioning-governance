@@ -126,8 +126,13 @@ public final class RoleEngine {
         for (String name : roles.keySet()) {
             try {
                 entitlementsOf(Set.of(name));
-            } catch (IllegalStateException e) {
-                problems.add(e.getMessage());
+            } catch (IllegalStateException | IllegalArgumentException e) {
+                // A cycle (IllegalStateException) or an unknown parent reached during expansion
+                // (IllegalArgumentException) is a model problem to report, not an error to throw:
+                // validate() exists so the whole model can be checked in one pass.
+                if (!problems.contains(e.getMessage())) {
+                    problems.add(e.getMessage());
+                }
             }
         }
         return problems;
